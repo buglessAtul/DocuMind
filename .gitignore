@@ -1,0 +1,19 @@
+# Environment variables (contains API keys)
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+
+# Uploaded files and generated data
+uploads/*
+!uploads/.gitkeep
+data/vector_store/*
+!data/vector_store/.gitkeep
+
+# OS / editor
+.DS_Store
+.vscode/

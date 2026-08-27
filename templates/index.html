@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DocuMind</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-inner">
+
+            <div class="brand-row">
+
+                <button
+                    class="brand"
+                    id="brandBtn"
+                    type="button"
+                    title="Home"
+                >
+                    <span class="brand-logo">✦</span>
+
+                    <span class="brand-content">
+                        <span class="brand-name">
+                            Docu<span>Mind</span>
+                        </span>
+
+                        <span class="brand-tagline">
+                            Your documents. Answers. Instantly.
+                        </span>
+                    </span>
+                </button>
+
+                <button
+                    class="collapse-btn"
+                    id="collapseBtn"
+                    type="button"
+                    title="Collapse sidebar"
+                    aria-label="Collapse sidebar"
+                >
+                    ‹
+                </button>
+
+            </div>
+
+
+            <nav class="nav">
+
+                <button
+                    class="nav-item active"
+                    id="homeBtn"
+                    type="button"
+                >
+                    <span class="nav-icon">⌂</span>
+                    <span class="nav-text">Home</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    id="newChatBtn"
+                    type="button"
+                >
+                    <span class="nav-icon">＋</span>
+                    <span class="nav-text">New Chat</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    id="documentsBtn"
+                    type="button"
+                >
+                    <span class="nav-icon">▤</span>
+                    <span class="nav-text">Documents</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    id="historyBtn"
+                    type="button"
+                >
+                    <span class="nav-icon">◷</span>
+                    <span class="nav-text">History</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    id="bookmarksBtn"
+                    type="button"
+                >
+                    <span class="nav-icon">♡</span>
+                    <span class="nav-text">Bookmarks</span>
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-divider"></div>
+
+
+            <nav class="nav secondary-nav">
+
+                <button
+                    class="nav-item"
+                    id="themeBtn"
+                    type="button"
+                >
+                    <span class="nav-icon">☼</span>
+                    <span class="nav-text">Theme</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    id="helpBtn"
+                    type="button"
+                >
+                    <span class="nav-icon">?</span>
+                    <span class="nav-text">Help & Support</span>
+                </button>
+
+            </nav>
+
+        </div>
+
+
+        <!-- ACTIVE DOCUMENT -->
+
+        <div class="active-document-section">
+
+            <div class="section-label">
+                ACTIVE DOCUMENT
+            </div>
+
+
+            <div class="active-document">
+
+                <div class="pdf-icon">
+                    PDF
+                </div>
+
+                <div class="active-document-info">
+
+                    <div
+                        class="active-document-name"
+                        id="sidebarFileName"
+                    >
+                        No document
+                    </div>
+
+                    <div
+                        class="active-document-meta"
+                        id="sidebarFileMeta"
+                    >
+                        Upload a PDF to begin
+                    </div>
+
+                </div>
+
+                <div
+                    class="status-check"
+                    id="sidebarCheck"
+                    hidden
+                >
+                    ✓
+                </div>
+
+            </div>
+
+
+            <button
+                class="change-document-btn"
+                id="changeDocumentBtn"
+                type="button"
+            >
+                Change document
+            </button>
+
+        </div>
+
+
+        <!-- USER -->
+
+        <div class="sidebar-user">
+
+            <button
+                class="user-card"
+                id="sidebarUserBtn"
+                type="button"
+            >
+
+                <span
+                    class="user-avatar"
+                    id="sidebarAvatar"
+                >
+                    G
+                </span>
+
+                <span class="user-info">
+
+                    <span
+                        class="user-name"
+                        id="sidebarUserName"
+                    >
+                        Guest User
+                    </span>
+
+                    <span class="user-subtitle">
+                        Local workspace
+                    </span>
+
+                </span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button
+                class="mobile-menu"
+                id="mobileMenu"
+                type="button"
+                aria-label="Open menu"
+            >
+                ☰
+            </button>
+
+
+            <div class="topbar-spacer"></div>
+
+
+            <button
+                class="theme-top-btn"
+                id="topThemeBtn"
+                type="button"
+            >
+                <span class="theme-icon">☼</span>
+                <span>Theme</span>
+            </button>
+
+
+            <button
+                class="top-avatar"
+                id="topAvatar"
+                type="button"
+                title="Profile"
+            >
+                G
+            </button>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <div class="content">
+
+            <!-- GREETING -->
+
+            <div class="greeting">
+
+                <h1 id="greetingText">
+                    Good morning! 👋
+                </h1>
+
+                <p>
+                    Ask anything from your documents and get
+                    clear, reliable answers.
+                </p>
+
+            </div>
+
+
+            <!-- ================= HOME / UPLOAD ================= -->
+
+            <section
+                class="upload-view"
+                id="uploadView"
+            >
+
+                <div
+                    class="upload-card"
+                    id="dropZone"
+                >
+
+                    <input
+                        type="file"
+                        id="pdfInput"
+                        accept="application/pdf"
+                        hidden
+                    >
+
+
+                    <div class="upload-icon">
+                        ↑
+                    </div>
+
+
+                    <h2>
+                        Upload your document
+                    </h2>
+
+
+                    <p>
+                        Drag & drop your PDF here or
+                        <span>browse from your computer</span>
+                    </p>
+
+
+                    <small>
+                        PDF files only
+                    </small>
+
+                </div>
+
+
+                <div
+                    class="selected-file"
+                    id="selectedFile"
+                    hidden
+                >
+
+                    <div class="selected-pdf">
+                        PDF
+                    </div>
+
+
+                    <div class="selected-file-info">
+
+                        <strong id="fileName">
+                            document.pdf
+                        </strong>
+
+                        <span id="fileSize">
+                            0 MB
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="remove-file"
+                        id="removeFileBtn"
+                        type="button"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+
+                <div class="upload-actions">
+
+                    <button
+                        class="primary-btn"
+                        id="uploadBtn"
+                        type="button"
+                    >
+                        Upload PDF
+                        <span>→</span>
+                    </button>
+
+
+                    <button
+                        class="secondary-btn"
+                        id="processBtn"
+                        type="button"
+                        disabled
+                    >
+                        Process Document
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="status"
+                    id="uploadStatus"
+                ></div>
+
+
+                <div class="examples">
+
+                    <div class="examples-title">
+                        Questions you can ask after processing
+                    </div>
+
+
+                    <div class="example-list">
+
+                        <button
+                            class="example-question"
+                            type="button"
+                        >
+                            What is the PNR?
+                        </button>
+
+
+                        <button
+                            class="example-question"
+                            type="button"
+                        >
+                            What is the train name?
+                        </button>
+
+
+                        <button
+                            class="example-question"
+                            type="button"
+                        >
+                            What is the journey date?
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= CHAT ================= -->
+
+            <section
+                class="chat-view"
+                id="chatView"
+                hidden
+            >
+
+                <div class="document-bar">
+
+                    <div class="document-bar-left">
+
+                        <div class="document-bar-pdf">
+                            PDF
+                        </div>
+
+
+                        <div class="document-bar-info">
+
+                            <strong id="documentBarName">
+                                document.pdf
+                            </strong>
+
+                            <span id="documentBarStatus">
+                                ✓ Ready
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="document-change-btn"
+                        id="changeDocumentMain"
+                        type="button"
+                    >
+                        Change
+                    </button>
+
+                </div>
+
+
+                <div class="chat-card">
+
+                    <div class="chat-header">
+
+                        <div>
+
+                            <h2>
+                                Chat with your document
+                            </h2>
+
+                            <p>
+                                Ask questions and get answers directly from your PDF.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            class="clear-chat"
+                            id="clearChatBtn"
+                            type="button"
+                        >
+                            Clear chat
+                        </button>
+
+                    </div>
+
+
+                    <!--
+                        IMPORTANT:
+                        No internal scrollbar here.
+                        The whole page is allowed to scroll.
+                    -->
+
+                    <div
+                        class="messages"
+                        id="messages"
+                    >
+
+                        <div class="chat-empty">
+
+                            <div class="chat-empty-icon">
+                                ✦
+                            </div>
+
+                            <h3>
+                                Your document is ready
+                            </h3>
+
+                            <p>
+                                Ask your first question below.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="composer">
+
+                        <div class="composer-box">
+
+                            <button
+                                class="attach-btn"
+                                id="attachBtn"
+                                type="button"
+                                title="Choose another document"
+                            >
+                                ＋
+                            </button>
+
+
+                            <input
+                                type="text"
+                                id="questionInput"
+                                placeholder="Ask anything about your document..."
+                                autocomplete="off"
+                            >
+
+
+                            <button
+                                class="send-btn"
+                                id="askBtn"
+                                type="button"
+                                title="Send"
+                            >
+                                ↗
+                            </button>
+
+                        </div>
+
+
+                        <div class="composer-hint">
+                            Answers are generated using information from your uploaded document.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= HISTORY ================= -->
+
+            <section
+                class="panel-view"
+                id="historyView"
+                hidden
+            >
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>
+                            Chat History
+                        </h2>
+
+                        <p>
+                            Your previous document conversations.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div id="historyList"></div>
+
+            </section>
+
+
+            <!-- ================= BOOKMARKS ================= -->
+
+            <section
+                class="panel-view"
+                id="bookmarksView"
+                hidden
+            >
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>
+                            Bookmarked Answers
+                        </h2>
+
+                        <p>
+                            Answers you saved for later.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div id="bookmarksList"></div>
+
+            </section>
+
+        </div>
+
+
+        <footer>
+
+            <span>
+                DocuMind
+            </span>
+
+            <span>
+                RAG-powered document intelligence
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ================= LOGIN ================= -->
+
+<div
+    class="modal-overlay"
+    id="loginModal"
+    hidden
+>
+
+    <div class="login-modal">
+
+        <button
+            class="modal-close"
+            id="closeLoginBtn"
+            type="button"
+        >
+            ×
+        </button>
+
+
+        <div class="login-logo">
+            ✦
+        </div>
+
+
+        <h2>
+            Welcome to DocuMind
+        </h2>
+
+
+        <p>
+            Enter your name to personalize your workspace.
+        </p>
+
+
+        <label for="nameInput">
+            Your name
+        </label>
+
+
+        <input
+            type="text"
+            id="nameInput"
+            placeholder="e.g. Atul"
+            maxlength="40"
+            autocomplete="name"
+        >
+
+
+        <button
+            class="login-btn"
+            id="loginBtn"
+            type="button"
+        >
+            Continue
+            <span>→</span>
+        </button>
+
+
+        <small>
+            Your name is stored only in this browser.
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
